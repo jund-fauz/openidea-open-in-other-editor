@@ -1,0 +1,99 @@
+id = "jund-fauz.open-in-other-editor"
+name = "Open in Other Editor"
+version = "0.2.0"
+description = "Opens the current project, and the current file at the caret, in a VS Code-based editor: Qoder, VS Code, Cursor, Windsurf, Trae, VSCodium, Antigravity or one custom CLI."
+authors = ["jund-fauz"]
+license = "GPL-3.0-only"
+categories = ["tools"]
+change-notes = "0.2.0: the plugin id is now jund-fauz.open-in-other-editor, so remove the old internal-tools.open-in-other-editor after installing this one. 0.1.0: first version, ported from the JetBrains plugin Open in VS Code-based Editor 1.0.0."
+engines.openidea = "^1.25"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "editor.read"]
+# Program names are fixed here; the file each one runs is chosen in Settings > Plugins.
+optional = [
+  "process:qoder",
+  "process:code",
+  "process:cursor",
+  "process:windsurf",
+  "process:trae",
+  "process:codium",
+  "process:antigravity",
+  "process:custom-editor",
+]
+
+[capabilities.reasons]
+"project.read" = "Finds the project folder to open and tells files from folders."
+"editor.read" = "Reads the caret position so the other editor opens at the same place."
+"process:qoder" = "Launches Qoder."
+"process:code" = "Launches VS Code."
+"process:cursor" = "Launches Cursor."
+"process:windsurf" = "Launches Windsurf."
+"process:trae" = "Launches Trae."
+"process:codium" = "Launches VSCodium."
+"process:antigravity" = "Launches Antigravity."
+"process:custom-editor" = "Launches the VS Code-compatible CLI you choose with Choose executable."
+
+[contributes.settings]
+title = "Open in Other Editor"
+schema = "settings.schema.json"
+
+[[contributes.commands]]
+id = "open-default"
+title = "Open in Default Editor"
+category = "Open in Other Editor"
+
+[[contributes.commands]]
+id = "open-choose"
+title = "Open in Editor..."
+category = "Open in Other Editor"
+
+# Buttons of the notifications.
+[[contributes.commands]]
+id = "show-settings"
+title = "Open in Other Editor: Settings"
+hidden = true
+
+[[contributes.commands]]
+id = "show-permissions"
+title = "Open in Other Editor: Permissions"
+hidden = true
+
+# The JetBrains plugin uses Ctrl+Alt+Shift+V, which is Paste as Plain Text in OpenIDEA:
+# a plugin shortcut that collides with the keymap is dropped.
+[[contributes.keymaps]]
+command = "open-default"
+key = "Ctrl+Alt+Shift+O"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "open-default"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "open-choose"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "open-default"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "open-choose"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "open-default"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "open-choose"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open-default"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open-choose"

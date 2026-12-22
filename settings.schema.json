@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "defaultEditor": {
+      "type": "string",
+      "title": "Default editor",
+      "description": "Used by Open in Default Editor. Automatic takes the first installed editor, in this order.",
+      "enum": ["auto", "qoder", "code", "cursor", "windsurf", "trae", "codium", "antigravity", "custom-editor"],
+      "default": "auto",
+      "enumOptions": [
+        { "value": "auto", "label": "Automatic" },
+        { "value": "qoder", "label": "Qoder" },
+        { "value": "code", "label": "VS Code" },
+        { "value": "cursor", "label": "Cursor" },
+        { "value": "windsurf", "label": "Windsurf" },
+        { "value": "trae", "label": "Trae" },
+        { "value": "codium", "label": "VSCodium" },
+        { "value": "antigravity", "label": "Antigravity" },
+        { "value": "custom-editor", "label": "Custom editor" }
+      ]
+    },
+    "customName": {
+      "type": "string",
+      "title": "Custom editor name",
+      "description": "Shown in the editor list. Choose its executable under process:custom-editor in the plugin's permissions.",
+      "default": "Custom editor"
+    }
+  }
+}
