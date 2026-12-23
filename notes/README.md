@@ -13,4 +13,5 @@
 
 ## Jurnal
 
+- [2026-12-23](journal/2026-12-23.md): ikon plugin, 0.3.0
 - [2026-12-22](journal/2026-12-22.md): ID baru, lisensi, repo publik, 0.2.0

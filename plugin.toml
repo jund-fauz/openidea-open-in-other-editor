@@ -1,11 +1,12 @@
 id = "jund-fauz.open-in-other-editor"
 name = "Open in Other Editor"
-version = "0.2.0"
+version = "0.3.0"
 description = "Opens the current project, and the current file at the caret, in a VS Code-based editor: Qoder, VS Code, Cursor, Windsurf, Trae, VSCodium, Antigravity or one custom CLI."
 authors = ["jund-fauz"]
 license = "GPL-3.0-only"
 categories = ["tools"]
-change-notes = "0.2.0: the plugin id is now jund-fauz.open-in-other-editor, so remove the old internal-tools.open-in-other-editor after installing this one. 0.1.0: first version, ported from the JetBrains plugin Open in VS Code-based Editor 1.0.0."
+icon = "icon.svg"
+change-notes = "0.3.0: the plugin has an icon. 0.2.0: the plugin id is now jund-fauz.open-in-other-editor, so remove the old internal-tools.open-in-other-editor after installing this one. 0.1.0: first version, ported from the JetBrains plugin Open in VS Code-based Editor 1.0.0."
 engines.openidea = "^1.25"
 wasm = "dist/plugin.wasm"
 
